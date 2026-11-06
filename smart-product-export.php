@@ -2,6 +2,7 @@
 
 /**
  * Plugin Name: Smart Product Export
+ * Tested up to: 7.1.4
  * Description: Export WooCommerce product SKUs based on various filter criteria including categories, tags, attributes, and more
  * Version: 1.1.0
  * Author: OpenWPClub.com
@@ -11,7 +12,7 @@
  * Requires at least: 5.8
  * Requires PHP: 7.4
  * WC requires at least: 5.0
- * WC tested up to: 8.5
+ * WC tested up to: 11.2.2
  */
 
 // Exit if accessed directly
