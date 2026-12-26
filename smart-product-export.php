@@ -173,6 +173,7 @@ class Smart_Product_Export {
             $message = __('No products found matching the criteria.', 'smart-product-export');
             if ($products_found > 0) {
                 $message = sprintf(
+                    /* translators: %d: number of products found without a SKU. */
                     __('%d product(s) found, but none have SKUs assigned. Please add SKUs to your products in WooCommerce.', 'smart-product-export'),
                     $products_found
                 );
@@ -188,6 +189,7 @@ class Smart_Product_Export {
                 'skus' => $formatted_output,
                 'count' => count($products),
                 'message' => sprintf(
+                    /* translators: %d: number of products exported. */
                     __('%d product(s) exported.', 'smart-product-export'),
                     count($products)
                 )
