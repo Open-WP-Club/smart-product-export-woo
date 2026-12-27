@@ -4,7 +4,7 @@
  * Plugin Name: Smart Product Export
  * Tested up to: 7.1.4
  * Description: Export WooCommerce product SKUs based on various filter criteria including categories, tags, attributes, and more
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: OpenWPClub.com
  * Author URI: https://openwpclub.com
  * License: GPL v2 or later
@@ -21,7 +21,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Define plugin constants
-define('SPE_VERSION', '1.1.0');
+define('SPE_VERSION', '1.1.1');
 define('SPE_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('SPE_PLUGIN_URL', plugin_dir_url(__FILE__));
 
@@ -201,14 +201,8 @@ class Smart_Product_Export {
      * Get filtered products based on criteria with enhanced performance
      */
     private function get_filtered_skus($filter_type, $filter_value, $include_variations = false) {
-        // Check cache first for taxonomy queries
-        $cache_key = 'spe_products_' . md5(serialize(array($filter_type, $filter_value, $include_variations)));
-        $cached_result = get_transient($cache_key);
-
-        if (false !== $cached_result && is_array($cached_result)) {
-            return $cached_result;
-        }
-
+        // No result cache: after adding the missing SKUs, as the "none have
+        // SKUs" message asks, the next export must see them.
         $args = array(
             'post_type' => 'product',
             'posts_per_page' => -1,
@@ -234,7 +228,7 @@ class Smart_Product_Export {
                 break;
 
             case 'id':
-                $ids = array_map('intval', array_filter(array_map('trim', explode(',', $filter_value))));
+                $ids = array_map('intval', array_filter(array_map('trim', explode(',', is_array($filter_value) ? implode(',', $filter_value) : $filter_value))));
                 if (!empty($ids)) {
                     $args['post__in'] = $ids;
                 }
@@ -349,53 +343,72 @@ class Smart_Product_Export {
         $product_ids = $query->posts;
 
         $products = array();
+        $added = array();
 
-        foreach ($product_ids as $product_id) {
-            $product = wc_get_product($product_id);
-
-            if (!$product || !$product->get_sku()) {
-                continue;
+        $add = static function ($product, $type) use (&$products, &$added) {
+            if (!$product || !$product->get_sku() || isset($added[$product->get_id()])) {
+                return;
             }
-
+            $added[$product->get_id()] = true;
             $products[] = array(
-                'id' => $product_id,
+                'id' => $product->get_id(),
                 'sku' => $product->get_sku(),
                 'name' => $product->get_name(),
                 'price' => $product->get_price(),
                 'stock' => $product->get_stock_quantity(),
                 'stock_status' => $product->get_stock_status(),
-                'type' => $product->get_type()
+                'type' => $type
             );
+        };
 
-            // Include variations if requested
+        // A SKU search also looks at the variations' own SKUs.
+        $sku_variation_ids = array();
+        if ($include_variations && 'sku' === $filter_type && !empty($filter_value)) {
+            $sku_variation_ids = get_posts(array(
+                'post_type' => 'product_variation',
+                'post_status' => 'publish',
+                'posts_per_page' => -1,
+                'fields' => 'ids',
+                'no_found_rows' => true,
+                'meta_query' => array(
+                    array(
+                        'key' => '_sku',
+                        'value' => sanitize_text_field($filter_value),
+                        'compare' => 'LIKE'
+                    )
+                )
+            ));
+        }
+
+        foreach ($product_ids as $product_id) {
+            $product = wc_get_product($product_id);
+            if (!$product) {
+                continue;
+            }
+
+            $add($product, $product->get_type());
+
+            // Include variations if requested. They are checked even when the
+            // variable product has no SKU of its own, which is the usual setup.
             if ($include_variations && $product->is_type('variable')) {
-                $variation_ids = $product->get_children();
-                foreach ($variation_ids as $variation_id) {
-                    $variation_obj = wc_get_product($variation_id);
-                    if ($variation_obj && $variation_obj->get_sku()) {
-                        $products[] = array(
-                            'id' => $variation_id,
-                            'sku' => $variation_obj->get_sku(),
-                            'name' => $variation_obj->get_name(),
-                            'price' => $variation_obj->get_price(),
-                            'stock' => $variation_obj->get_stock_quantity(),
-                            'stock_status' => $variation_obj->get_stock_status(),
-                            'type' => 'variation'
-                        );
-                    }
+                foreach ($product->get_children() as $variation_id) {
+                    $add(wc_get_product($variation_id), 'variation');
                 }
             }
         }
 
-        $result = array(
+        foreach ($sku_variation_ids as $variation_id) {
+            $variation = wc_get_product($variation_id);
+            $parent = $variation ? wc_get_product($variation->get_parent_id()) : null;
+            if ($parent && 'publish' === $parent->get_status()) {
+                $add($variation, 'variation');
+            }
+        }
+
+        return array(
             'products' => $products,
-            'products_found' => count($product_ids)
+            'products_found' => count($product_ids) + count($sku_variation_ids)
         );
-
-        // Cache result for 5 minutes
-        set_transient($cache_key, $result, 5 * MINUTE_IN_SECONDS);
-
-        return $result;
     }
 
     /**
@@ -419,8 +432,7 @@ class Smart_Product_Export {
                     break;
 
                 case 'sku_price':
-                    $price = !empty($product['price']) ? wc_price($product['price']) : __('N/A', 'smart-product-export');
-                    $output[] = $product['sku'] . ' - ' . wp_strip_all_tags($price);
+                    $output[] = $product['sku'] . ' - ' . $this->plain_price($product['price']);
                     break;
 
                 case 'sku_stock':
@@ -429,13 +441,13 @@ class Smart_Product_Export {
                     break;
 
                 case 'sku_all':
-                    $price = !empty($product['price']) ? wc_price($product['price']) : __('N/A', 'smart-product-export');
+                    $price = $this->plain_price($product['price']);
                     $stock = $product['stock'] !== null ? $product['stock'] : $product['stock_status'];
                     $output[] = sprintf(
                         '%s | %s | %s | %s',
                         $product['sku'],
                         $product['name'],
-                        wp_strip_all_tags($price),
+                        $price,
                         $stock
                     );
                     break;
@@ -448,6 +460,18 @@ class Smart_Product_Export {
         }
 
         return implode($sep, $output);
+    }
+
+    /**
+     * Price as plain text. The output goes into a textarea, where the HTML
+     * entities of wc_price() (such as &#1083;&#1074; for лв.) showed as is.
+     */
+    private function plain_price($price) {
+        if ('' === (string) $price) {
+            return __('N/A', 'smart-product-export');
+        }
+        $text = html_entity_decode(wp_strip_all_tags(wc_price($price)), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        return trim(str_replace("\xC2\xA0", ' ', $text));
     }
 
     /**

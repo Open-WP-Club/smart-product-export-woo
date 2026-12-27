@@ -4,7 +4,7 @@ Tags: woocommerce, export, products, sku, bulk export
 Requires at least: 5.8
 Tested up to: 7.1.4
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -121,6 +121,12 @@ All WooCommerce product types are supported: Simple, Variable, Grouped, and Exte
 4. Quick guide and help section
 
 == Changelog ==
+
+= 1.1.1 =
+* Fix: variations were left out when the variable product has no SKU of its own.
+* Fix: a SKU search with variations included also matches the variations' SKUs.
+* Fix: prices showed HTML entities (such as &#1083;&#1074;) instead of the currency symbol.
+* Fix: exports are no longer cached for five minutes, so newly added SKUs show at once.
 
 = 1.0.0 =
 * Initial release
