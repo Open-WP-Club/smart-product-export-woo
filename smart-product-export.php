@@ -9,10 +9,12 @@
  * Author URI: https://openwpclub.com
  * License: GPL v2 or later
  * Text Domain: smart-product-export
- * Requires at least: 5.8
- * Requires PHP: 7.4
+ * Requires at least: 6.8
+ * Requires PHP: 8.2
  * WC requires at least: 5.0
  * WC tested up to: 11.2.2
+ * Plugin URI: https://github.com/Open-WP-Club/smart-product-export-woo
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 
 // Exit if accessed directly

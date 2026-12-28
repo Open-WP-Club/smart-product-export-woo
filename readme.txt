@@ -1,9 +1,9 @@
 === Smart Product Export ===
 Contributors: OpenWPClub
 Tags: woocommerce, export, products, sku, bulk export
-Requires at least: 5.8
+Requires at least: 6.8
 Tested up to: 7.1.4
-Requires PHP: 7.4
+Requires PHP: 8.2
 Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
