@@ -39,9 +39,9 @@ A powerful WordPress plugin that enables flexible export of WooCommerce product 
 
 ## Requirements
 
-- WordPress 5.8 or higher
+- WordPress 6.8 or higher
 - WooCommerce 5.0 or higher
-- PHP 7.4 or higher
+- PHP 8.2 or higher
 
 ## Installation
 
