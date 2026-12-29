@@ -4,7 +4,7 @@ Tags: woocommerce, export, products, sku, bulk export
 Requires at least: 6.8
 Tested up to: 7.1.4
 Requires PHP: 8.2
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -121,6 +121,11 @@ All WooCommerce product types are supported: Simple, Variable, Grouped, and Exte
 4. Quick guide and help section
 
 == Changelog ==
+
+= 1.1.2 =
+* Deleting the plugin removes its cached data.
+* Declares WooCommerce as a required plugin.
+* Plugin header completed: requirements, licence and links.
 
 = 1.1.1 =
 * Fix: variations were left out when the variable product has no SKU of its own.
