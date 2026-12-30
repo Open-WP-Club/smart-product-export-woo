@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpcs-baseline version="3.13.6">
+<violation file="smart-product-export.php" sniff="Universal.Files.SeparateFunctionsFromOO.Mixed" signature="df021daf9a2bd39e052310c019b5a596ed53b1b3"/>
+<violation file="smart-product-export.php" sniff="WordPress.Files.FileName.InvalidClassFileName" signature="9166a7b7093b6ef318e436c6b16866e360ab4381"/>
+<violation file="smart-product-export.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound" signature="0e1450de8a6ea5ed2ecbbca3d4a59b9f33ab5b05"/>
+<violation file="smart-product-export.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound" signature="3bdab7c2e45f68091aa0172374fee29e9b7a6042"/>
+<violation file="smart-product-export.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound" signature="48ebeea387cff5788a4bd2befc823768c18863ba"/>
+<violation file="smart-product-export.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound" signature="df021daf9a2bd39e052310c019b5a596ed53b1b3"/>
+<violation file="smart-product-export.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.ShortPrefixPassed" signature="9166a7b7093b6ef318e436c6b16866e360ab4381"/>
+<violation file="smart-product-export.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="906fcc405429f125b65c92fd703a04a105749052"/>
+<violation file="smart-product-export.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="cdb75d7fa93a1e062c0f2eff150124ba5c6de3c8"/>
+<violation file="smart-product-export.php" sniff="WordPress.PHP.YodaConditions.NotYoda" signature="fffcc61be0d1d543b57f7eb41f0ecbe2ee592134"/>
+<violation file="smart-product-export.php" sniff="WordPress.Security.ValidatedSanitizedInput.InputNotSanitized" signature="a4315ad8a4508df07a7e42dda648cb8a8ce17ca7"/>
+<violation file="smart-product-export.php" sniff="WordPress.Security.ValidatedSanitizedInput.MissingUnslash" signature="a4315ad8a4508df07a7e42dda648cb8a8ce17ca7"/>
+<violation file="smart-product-export.php" sniff="WordPress.WP.Capabilities.Unknown" signature="14fa087950002718becf06413bc9f010d117c91d"/>
+<violation file="smart-product-export.php" sniff="WordPress.WP.Capabilities.Unknown" signature="6084c68cf599681d1db209826ec0a12b8136250b"/>
+<violation file="templates/admin-page.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.ShortPrefixPassed" signature="3d54fbc170cb22072be380291f59cb1031f54870"/>
+<violation file="uninstall.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound" signature="6047b7fffff3cc29c84fa4b19b11348e069e23ae"/>
+<violation file="uninstall.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound" signature="81a662bcbbbeca45a6d4ee2338ef381e75a21c7f"/>
+<violation file="uninstall.php" sniff="WordPress.NamingConventions.PrefixAllGlobals.ShortPrefixPassed" signature="3d54fbc170cb22072be380291f59cb1031f54870"/>
+</phpcs-baseline>
+

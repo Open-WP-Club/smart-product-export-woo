@@ -1,0 +1,31 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Function wc_attribute_taxonomy_name not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: smart-product-export.php
+
+		-
+			message: '#^Function wc_get_attribute_taxonomies not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: smart-product-export.php
+
+		-
+			message: '#^Function wc_get_product not found\.$#'
+			identifier: function.notFound
+			count: 4
+			path: smart-product-export.php
+
+		-
+			message: '#^Function wc_price not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: smart-product-export.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 10
+			path: smart-product-export.php
