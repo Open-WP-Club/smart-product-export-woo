@@ -149,11 +149,11 @@ class Smart_Product_Export {
 		}
 
 		// Sanitize filter value
-		$filter_value = isset( $_POST['filter_value'] ) ? $_POST['filter_value'] : '';
+		$filter_value = isset( $_POST['filter_value'] ) ? wp_unslash( $_POST['filter_value'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized right below, as a list or a single value.
 		if ( is_array( $filter_value ) ) {
-			$filter_value = array_map( 'sanitize_text_field', array_map( 'wp_unslash', $filter_value ) );
+			$filter_value = array_map( 'sanitize_text_field', $filter_value );
 		} else {
-			$filter_value = sanitize_text_field( wp_unslash( $filter_value ) );
+			$filter_value = sanitize_text_field( $filter_value );
 		}
 
 		// Validate and sanitize additional options
